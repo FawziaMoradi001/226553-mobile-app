@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import '../block.dart';
 import '../component/mood_selector.dart';
+import 'about_screen.dart';
 
 class Home extends StatelessWidget {
   final bool isDarkMode;
@@ -120,6 +121,19 @@ class Home extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               const MoodSelector(),
+              const SizedBox(height: 16),
+              ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AboutScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.person),
+                label: const Text('About Me'),
+              ),
               const SizedBox(height: 20),
             ],
           ),
