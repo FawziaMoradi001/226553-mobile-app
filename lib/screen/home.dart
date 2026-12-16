@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import '../block.dart';
+import '../component/mood_selector.dart';
 
 class Home extends StatelessWidget {
   final bool isDarkMode;
@@ -36,87 +37,92 @@ class Home extends StatelessWidget {
       ),
 
       body: Center(
-        child: Column(
-          children: [
-            const SizedBox(height: 40),
-            ClipOval(
-              child: Image.asset(
-                'assets/images/profile.jpeg',
-                width: 200,
-                height: 200,
-                fit: BoxFit.cover,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 40),
+              ClipOval(
+                child: Image.asset(
+                  'assets/images/profile.jpeg',
+                  width: 200,
+                  height: 200,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            const SizedBox(height: 30),
-            const Text(
-              "Fawzia Moradi",
-              style: TextStyle(
-                color: Color.fromARGB(255, 6, 6, 97),
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                backgroundColor: Colors.blue,
+              const SizedBox(height: 30),
+              const Text(
+                "Fawzia Moradi",
+                style: TextStyle(
+                  color: Color.fromARGB(255, 6, 6, 97),
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  backgroundColor: Colors.blue,
+                ),
               ),
-            ),
-            // Cointainer
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 19,
-                vertical: 3,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.black,
-                // borderRadius: BorderRadius.all(Radius.circular(10)),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.school, size: 18, color: Colors.white),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    "Student",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+              // Cointainer
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 19,
+                  vertical: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  // borderRadius: BorderRadius.all(Radius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.school, size: 18, color: Colors.white),
+                    SizedBox(
+                      width: 10,
                     ),
-                  ),
-                ],
+                    Text(
+                      "Student",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 30),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 14),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Block(
-                      "assets/images/profile.jpeg",
-                      "random image",
-                      colours: Colors.green,
+              const SizedBox(height: 30),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 14),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Block(
+                        "assets/images/profile.jpeg",
+                        "random image",
+                        colours: Colors.green,
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Block(
-                      "assets/images/profile.jpeg",
-                      "random image",
-                      colours: Colors.blue,
+                    Expanded(
+                      child: Block(
+                        "assets/images/profile.jpeg",
+                        "random image",
+                        colours: Colors.blue,
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: Block(
-                      "assets/images/profile.jpeg",
-                      "random image",
-                      colours: Colors.red,
+                    Expanded(
+                      child: Block(
+                        "assets/images/profile.jpeg",
+                        "random image",
+                        colours: Colors.red,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+              const MoodSelector(),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
